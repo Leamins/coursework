@@ -7,7 +7,6 @@
 #include<algorithm>
 using namespace std;
 
-//√≈Õ≈–¿“Œ–€
 void sorted(vector<int>& arr) {
 	int n = arr.size();
 	for (int i = 0; i < n; i++) arr[i] = i;
@@ -40,7 +39,6 @@ void generate_random_data(vector<int>& arr, mt19937& gen)
 		arr[i] = dist(gen);
 }
 
-//MERGESORT ƒÀﬂ —œ»— ¿
 void MergeSortList(list<int>& arr) {
 	int n = arr.size();
 	if (n <= 1) return;
@@ -61,7 +59,6 @@ void MergeSortList(list<int>& arr) {
 	arr.splice(arr.end(), right);
 }
 
-//MERGESORT ƒÀﬂ ¬≈ “Œ–¿
 void mergeSort(vector<int>& arr, vector<int>& temp, int left, int right) {
 	if (right - left <= 1) return;
 	int mid = left + (right - left) / 2;
@@ -84,7 +81,6 @@ void MergeSortVec(vector<int>& arr) {
 	mergeSort(arr, temp, 0, arr.size());
 }
 
-//TIMSORT
 int countRun(vector<int>& arr, int start) {
 	int n = arr.size();
 	if (start + 1 >= n) return 1;
@@ -153,15 +149,11 @@ void timsort(vector<int>& arr) {
 		}
 		st.push_back({ i, run });
 		i += run;
-		while (st.size() >= 2 &&
-			st[st.size() - 2].second <= st.back().second) {
-			mergeRuns(arr, st);
-		}
+		while (st.size() >= 2 && st[st.size() - 2].second <= st.back().second) mergeRuns(arr, st);
 	}
 	while (st.size() > 1) mergeRuns(arr, st);
 }
 
-//“≈—“
 vector<double> testSort(const vector<int>& data) {
 	vector<int> vec1, vec2;
 	list<int> lst1, lst2;
@@ -193,7 +185,7 @@ vector<double> testSort(const vector<int>& data) {
 	double time_lst2 = chrono::duration_cast<chrono::nanoseconds>(end_lst2 - start_lst2).count();
 	
 	if (!is_sorted(vec1.begin(), vec1.end()) || !is_sorted(vec2.begin(), vec2.end()) || !is_sorted(lst1.begin(), lst1.end()) || !is_sorted(lst2.begin(), lst2.end())) {
-		cerr << "Œ¯Ë·Í‡ ÒÓÚËÓ‚ÍË!" << endl;
+		cerr << "√é√∏√®√°√™√† √±√Æ√∞√≤√®√∞√Æ√¢√™√®!" << endl;
 		exit(1);
 	}
 
@@ -215,7 +207,7 @@ int main() {
 	mt19937 gen(rd());
 
 	ofstream file_sorted("test_sorted.csv");
-	file_sorted << "size;mergesort ‰Îˇ ÒÔËÒÍ‡;mergesort ‰Îˇ ‚ÂÍÚÓ‡;timsort;‚ÒÚÓÂÌÌ˚È mergesort\n";
+	file_sorted << "size;mergesort √§√´√ø √±√Ø√®√±√™√†;mergesort √§√´√ø √¢√•√™√≤√Æ√∞√†;timsort;√¢√±√≤√∞√Æ√•√≠√≠√ª√© mergesort\n";
 	for (int size : sizes)
 	{
 		double merge_list = 0, merge_vec = 0, tim = 0, list = 0;
@@ -234,7 +226,7 @@ int main() {
 	file_sorted.close();
 
 	ofstream file_from_end("test_from_end.csv");
-	file_from_end << "size;mergesort ‰Îˇ ÒÔËÒÍ‡;mergesort ‰Îˇ ‚ÂÍÚÓ‡;timsort;‚ÒÚÓÂÌÌ˚È mergesort\n";
+	file_from_end << "size;mergesort √§√´√ø √±√Ø√®√±√™√†;mergesort √§√´√ø √¢√•√™√≤√Æ√∞√†;timsort;√¢√±√≤√∞√Æ√•√≠√≠√ª√© mergesort\n";
 	for (int size : sizes)
 	{
 		double merge_list = 0, merge_vec = 0, tim = 0, list = 0;
@@ -253,7 +245,7 @@ int main() {
 	file_from_end.close();
 
 	ofstream file_almostsorted("test_almostsorted.csv");
-	file_almostsorted << "size;mergesort ‰Îˇ ÒÔËÒÍ‡;mergesort ‰Îˇ ‚ÂÍÚÓ‡;timsort;‚ÒÚÓÂÌÌ˚È mergesort\n";
+	file_almostsorted << "size;mergesort √§√´√ø √±√Ø√®√±√™√†;mergesort √§√´√ø √¢√•√™√≤√Æ√∞√†;timsort;√¢√±√≤√∞√Æ√•√≠√≠√ª√© mergesort\n";
 	for (int size : sizes)
 	{
 		double merge_list = 0, merge_vec = 0, tim = 0, list = 0;
@@ -272,7 +264,7 @@ int main() {
 	file_almostsorted.close();
 
 	ofstream file_rand("test_rand.csv");
-	file_rand << "size;mergesort ‰Îˇ ÒÔËÒÍ‡;mergesort ‰Îˇ ‚ÂÍÚÓ‡;timsort;‚ÒÚÓÂÌÌ˚È mergesort\n";
+	file_rand << "size;mergesort √§√´√ø √±√Ø√®√±√™√†;mergesort √§√´√ø √¢√•√™√≤√Æ√∞√†;timsort;√¢√±√≤√∞√Æ√•√≠√≠√ª√© mergesort\n";
 	for (int size : sizes)
 	{
 		double merge_list = 0, merge_vec = 0, tim = 0, list = 0;
